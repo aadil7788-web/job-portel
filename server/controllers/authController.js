@@ -1,7 +1,7 @@
 import User from "../models/usermodel.js";
 import bcrypt from "bcryptjs";
 import cloudinary from "../config/cloudinary.js";
-import getDataUri from "../utils/datauri.js ";
+import getDataUri from "../utils/datauri.js";
 
 
 export const register = async (req, res) => {
@@ -170,7 +170,16 @@ export const updateProfile = async (req, res) => {
 if (file) {
   const fileUri = getDataUri(file);
 
-  let user = await User.save();
+const userId = req.id;
+let user = await User.findById(userId);
+
+if (!user) {
+  return res.status(404).json({
+    message: "User not found",
+    success: false,
+  });
+}
+
   const cloudResponse = await cloudinary.uploader.upload(
     fileUri.content,
     {
