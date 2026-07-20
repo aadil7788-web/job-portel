@@ -4,6 +4,7 @@ import cloudinary from "../config/cloudinary.js";
 import getDataUri from "../utils/datauri.js";
 
 
+
 export const register = async (req, res) => {
   try {
     const { fullName, email, phoneNumber, password, role } = req.body;
@@ -68,7 +69,9 @@ export const login = async (req, res) => {
     }
 
     // Check user
+    console.log("Email from request:", email);
     const user = await User.findOne({ email });
+    console.log("User found:", user);
 
     if (!user) {
       return res.status(400).json({
@@ -79,6 +82,7 @@ export const login = async (req, res) => {
 
     // Compare password
     const isPasswordMatch = await bcrypt.compare(password, user.password);
+    console.log("Password match:", isPasswordMatch);
 
     if (!isPasswordMatch) {
       return res.status(400).json({

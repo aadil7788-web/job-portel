@@ -4,6 +4,7 @@ import connectDB from "./config/db.js";
 import routes from "./routes/routes.js";
 import cookieParser from "cookie-parser";
 
+
 dotenv.config();
 connectDB();
 
