@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken";
 
 export const isAuthenticated = async (req, res, next) => {
   try {
-    // Cookie se token lo
+   
     const token = req.cookies.token;
 
     if (!token) {
@@ -12,10 +12,10 @@ export const isAuthenticated = async (req, res, next) => {
       });
     }
 
-    // Token verify karo
+    
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // User ID request me store karo
+    
     req.id = decoded.userId;
 
     next();
@@ -26,3 +26,4 @@ export const isAuthenticated = async (req, res, next) => {
     });
   }
 };
+

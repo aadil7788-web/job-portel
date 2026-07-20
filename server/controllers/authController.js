@@ -9,7 +9,6 @@ export const register = async (req, res) => {
   try {
     const { fullName, email, phoneNumber, password, role } = req.body;
 
-    // Validation
     if (!fullName || !email || !phoneNumber || !password || !role) {
       return res.status(400).json({
         message: "All fields are required",
@@ -17,7 +16,6 @@ export const register = async (req, res) => {
       });
     }
 
-    // Check existing user
     const user = await User.findOne({ email });
 
     if (user) {
@@ -27,10 +25,8 @@ export const register = async (req, res) => {
       });
     }
 
-    // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create user
     await User.create({
       fullName,
       email,
@@ -60,7 +56,7 @@ export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Validation
+    
     if (!email || !password) {
       return res.status(400).json({
         message: "Email and Password are required",
@@ -68,7 +64,7 @@ export const login = async (req, res) => {
       });
     }
 
-    // Check user
+   
     console.log("Email from request:", email);
     const user = await User.findOne({ email });
     console.log("User found:", user);
@@ -80,7 +76,7 @@ export const login = async (req, res) => {
       });
     }
 
-    // Compare password
+    
     const isPasswordMatch = await bcrypt.compare(password, user.password);
     console.log("Password match:", isPasswordMatch);
 
@@ -91,7 +87,7 @@ export const login = async (req, res) => {
       });
     }
 
-    // Generate JWT Token
+   
     const token = jwt.sign(
       { userId: user._id },
       process.env.JWT_SECRET,
@@ -169,37 +165,10 @@ export const getProfile = async (req, res) => {
 
 export const updateProfile = async (req, res) => {
   try {
-   const file = req.file;
-
-if (file) {
-  const fileUri = getDataUri(file);
-
-const userId = req.id;
-let user = await User.findById(userId);
-
-if (!user) {
-  return res.status(404).json({
-    message: "User not found",
-    success: false,
-  });
-}
-
-  const cloudResponse = await cloudinary.uploader.upload(
-    fileUri.content,
-    {
-      resource_type: "raw",
-      folder: "job-portal/resumes",
-    }
-  );
-
-  user.profile.resume = cloudResponse.secure_url;
-  user.profile.resumeOriginalName = file.originalname;
-}
-
+    const file = req.file;
     const { fullName, email, phoneNumber, bio, skills } = req.body;
 
     const userId = req.id;
-
     let user = await User.findById(userId);
 
     if (!user) {
@@ -209,7 +178,29 @@ if (!user) {
       });
     }
 
-    // Update fields only if provided
+    if (file) {
+      const fileUri = getDataUri(file);
+
+      const cloudResponse = await cloudinary.uploader.upload(
+        fileUri.content,
+        {
+          resource_type: "raw",
+          folder: "job-portal/resumes",
+        }
+      );
+
+      user.profile.resume = cloudResponse.secure_url;
+      user.profile.resumeOriginalName = file.originalname;
+    }
+
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+        success: false,
+      });
+    }
+
     if (fullName) user.fullName = fullName;
     if (email) user.email = email;
     if (phoneNumber) user.phoneNumber = phoneNumber;
@@ -241,3 +232,4 @@ if (!user) {
     });
   }
 };
+
