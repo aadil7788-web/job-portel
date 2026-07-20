@@ -17,6 +17,6 @@ router.put("/profile/update", isAuthenticated, singleUpload, updateProfile);
 router.get("/companies", isAuthenticated, getCompanies);
 router.post("/company/register", isAuthenticated, registerCompany);
 router.get("/company/:id", isAuthenticated, getCompanyById);    
-router.put("/company/:id", isAuthenticated, updateCompany);
+router.put("/company/:id", isAuthenticated, singleUpload, updateCompany);
 
 export default router;
