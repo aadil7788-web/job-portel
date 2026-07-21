@@ -6,7 +6,7 @@ import { updateProfile } from "../controllers/authController.js";
 import { singleUpload } from "../middleware/multer.js";
 import { getCompanies, registerCompany, getCompanyById, updateCompany } from "../controllers/companyController.js";
 import { createJob, getAdminJobs, getAllJobs, getJobById } from "../controllers/jobControllers.js";
-import { applyJob, getAppliedJobs } from "../controllers/applicationController.js";
+import { applyJob, getAppliedJobs, getApplicants, updateStatus } from "../controllers/applicationController.js";
 
 const router = express.Router();
 
@@ -28,5 +28,7 @@ router.get("/admin/jobs", isAuthenticated, getAdminJobs);
 
 router.post("/job/apply/:id", isAuthenticated, applyJob);
 router.get("/applied/jobs", isAuthenticated, getAppliedJobs);
+router.get("/job/:id/applicants", isAuthenticated, getApplicants);
+router.post("/application/status/:id/update",isAuthenticated,updateStatus);
 
 export default router;
