@@ -26,7 +26,7 @@ router.get("/jobs", isAuthenticated, getAllJobs);
 router.get("/job/:id", isAuthenticated, getJobById);
 router.get("/admin/jobs", isAuthenticated, getAdminJobs);
 
-router.get("/job/apply/:id", isAuthenticated, applyJob);
+router.post("/job/apply/:id", isAuthenticated, applyJob);
 router.get("/applied/jobs", isAuthenticated, getAppliedJobs);
 
 export default router;

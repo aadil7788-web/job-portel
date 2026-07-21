@@ -13,7 +13,7 @@ export const applyJob = async (req, res) => {
       });
     }
 
-    // Check if user already applied
+   
     const existingApplication = await Application.findOne({
       job: jobId,
       applicant: userId,
@@ -26,7 +26,7 @@ export const applyJob = async (req, res) => {
       });
     }
 
-    // Check if job exists
+   
     const job = await Job.findById(jobId);
 
     if (!job) {
@@ -36,7 +36,7 @@ export const applyJob = async (req, res) => {
       });
     }
 
-    // Create application
+    
     await Application.create({
       job: jobId,
       applicant: userId,
