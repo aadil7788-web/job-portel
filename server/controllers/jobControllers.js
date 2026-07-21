@@ -1,0 +1,127 @@
+import Job from "../models/jobModel.js";
+
+export const createJob = async (req, res) => {
+  try {
+    const {
+      title,
+      description,
+      requirements,
+      salary,
+      location,
+      experienceLevel,
+      jobType,
+      position,
+      companyId,
+    } = req.body;
+
+    if (
+      !title ||
+      !description ||
+      !requirements ||
+      !salary ||
+      !location ||
+      !experienceLevel ||
+      !jobType ||
+      !position ||
+      !companyId
+    ) {
+      return res.status(400).json({
+        message: "All fields are required",
+        success: false,
+      });
+    }
+
+    const job = await Job.create({
+      title,
+      description,
+      requirements: requirements.split(","),
+      salary,
+      location,
+      experienceLevel,
+      jobType,
+      position,
+      company: companyId,
+      created_by: req.id,
+    });
+
+    return res.status(201).json({
+      message: "Job created successfully",
+      success: true,
+      job,
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Server Error",
+      success: false,
+    });
+  }
+};
+
+export const getAllJobs = async (req, res) => {
+  try {
+    const jobs = await Job.find()
+      .populate("company")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      jobs,
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
+export const getJobById = async (req, res) => {
+  try {
+    const job = await Job.findById(req.params.id).populate("company");
+
+    if (!job) {
+      return res.status(404).json({
+        success: false,
+        message: "Job not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      job,
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
+export const getAdminJobs = async (req, res) => {
+  try {
+    const jobs = await Job.find({
+      created_by: req.id,
+    })
+      .populate("company")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      jobs,
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
