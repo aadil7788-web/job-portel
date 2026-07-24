@@ -2,12 +2,40 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import {  useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { logout } from "../../redux/authSlice";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-hot-toast";
+import API from "../../utils/axios";
 
 const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-const { user } = useSelector((store) => store.auth);
+ const [menuOpen, setMenuOpen] = useState(false);
+
+const { user, loading } = useSelector((store) => store.auth);
+
+const dispatch = useDispatch();
+const navigate = useNavigate();
+
+if (loading) {
+  return null 
+}
+console.log("user:",user);
+
+
+
+
+const handleLogout = async () => {
+  try {
+    await API.post("/logout");
+    dispatch(logout());
+    toast.success("Logged out successfully");
+    navigate("/login");
+  } catch (error) {
+    toast.error("Failed to logout");
+  }
+};
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
+    <nav className="bg-white text-black shadow-md top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
 
         {/* Logo */}
@@ -39,7 +67,8 @@ const { user } = useSelector((store) => store.auth);
         Hi, {user.fullName}
       </span>
 
-      <button className="bg-red-500 text-white px-4 py-2 rounded-lg">
+      <button onClick={handleLogout}
+      className="bg-red-500 text-white px-4 py-2 rounded-lg">
         Logout
       </button>
     </>
@@ -47,7 +76,7 @@ const { user } = useSelector((store) => store.auth);
     <>
       <Link
         to="/login"
-        className="border px-4 py-2 rounded-lg hover:bg-gray-100 transition"
+        className="border border-gray-200 text-black px-4 py-2 rounded-lg hover:bg-gray-100 transition"
       >
         Login
       </Link>
@@ -61,6 +90,14 @@ const { user } = useSelector((store) => store.auth);
     </>
   )}
 </div>
+
+{/* Mobile Menu Button */}
+<button
+  className="md:hidden text-3xl"
+  onClick={() => setMenuOpen(!menuOpen)}
+>
+  {menuOpen ? <FiX /> : <FiMenu />}
+</button>
 
       {/* Mobile Menu */}
       {menuOpen && (
@@ -78,21 +115,38 @@ const { user } = useSelector((store) => store.auth);
             Browse
           </Link>
 
-         <Link
-  to="/login"
-  onClick={() => setMenuOpen(false)}
-  className="border py-2 rounded-lg text-center"
->
-  Login
-</Link>
+  {user ? (
+  <>
+    <span className="font-semibold">
+      Hi, {user.fullName}
+    </span>
 
-         <Link
-  to="/signup"
-  onClick={() => setMenuOpen(false)}
-  className="bg-red-500 text-white py-2 rounded-lg text-center"
->
-  Signup
-</Link>
+    <button
+      onClick={handleLogout}
+      className="bg-red-500 text-white py-2 rounded-lg"
+    >
+      Logout
+    </button>
+  </>
+) : (
+  <>
+    <Link
+      to="/login"
+      onClick={() => setMenuOpen(false)}
+      className="border py-2 rounded-lg text-center"
+    >
+      Login
+    </Link>
+
+    <Link
+      to="/signup"
+      onClick={() => setMenuOpen(false)}
+      className="bg-red-500 text-white py-2 rounded-lg text-center"
+    >
+      Signup
+    </Link>
+  </>
+)}
 
         </div>
       )}

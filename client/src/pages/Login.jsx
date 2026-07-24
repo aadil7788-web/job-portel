@@ -69,7 +69,7 @@ const submitHandler = async (e) => {
   value={input.email}
   onChange={changeEventHandler}
   placeholder="Enter your email"
-  className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-red-500"
+  className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-200"
 />
 
           </div>
@@ -86,7 +86,7 @@ const submitHandler = async (e) => {
   value={input.password}
   onChange={changeEventHandler}
   placeholder="Enter your password"
-  className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-red-500"
+  className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-200"
 />
 
           </div>
@@ -95,10 +95,10 @@ const submitHandler = async (e) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-red-500 text-white py-3 rounded-lg hover:bg-red-600 transition"
+            className="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition"
             
           >
-            login
+            Login
             {loading && <span className="ml-2">Loading...</span>}
           </button>
 
@@ -109,7 +109,7 @@ const submitHandler = async (e) => {
           Don't have an account?{" "}
           <Link
             to="/signup"
-            className="text-red-500 font-semibold hover:underline"
+            className="text-blue-500 font-semibold hover:underline"
           >
             Signup
           </Link>
