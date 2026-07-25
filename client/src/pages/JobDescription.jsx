@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import toast from "react-hot-toast"; 
+
 // Import the applyJobHandler function
 
 const JobDescription = () => {
@@ -23,6 +25,8 @@ const { id } = useParams();
 
         if (res.data.success) {
           setJob(res.data.job);
+          const applied = res.data.job.applications?.some((application) => application.user === res.data.userId);
+          setIsApplied(applied);
         }
       } catch (error) {
         console.log(error);
@@ -45,11 +49,11 @@ const { id } = useParams();
 
     if (res.data.success) {
       setIsApplied(true);
-      alert(res.data.message);
+      toast.success(res.data.message);
     }
   } catch (error) {
     console.log(error);
-    alert(error.response?.data?.message || "Something went wrong");
+    toast.error(error.response?.data?.message || "Something went wrong");
   }
 };
 

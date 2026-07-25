@@ -19,9 +19,6 @@ const navigate = useNavigate();
 if (loading) {
   return null 
 }
-console.log("user:",user);
-
-
 
 
 const handleLogout = async () => {
@@ -37,6 +34,7 @@ const handleLogout = async () => {
   return (
     <nav className="bg-white text-black shadow-md top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+
 
         {/* Logo */}
         <h1 className="text-2xl font-bold">
@@ -56,6 +54,11 @@ const handleLogout = async () => {
           <Link to="/browse" className="hover:text-red-500 transition">
             Browse
           </Link>
+            {user && user.role === "student" && (
+    <Link to="/applied-jobs" className="hover:text-red-500 transition">
+      Applied Jobs
+    </Link>
+  )}
         </div>
 
         {/* Desktop Buttons */}
@@ -114,6 +117,14 @@ const handleLogout = async () => {
           <Link to="/browse" onClick={() => setMenuOpen(false)}>
             Browse
           </Link>
+          {user && user.role === "student" && (
+  <Link
+    to="/applied-jobs"
+    onClick={() => setMenuOpen(false)}
+  >
+    Applied Jobs
+  </Link>
+)}
 
   {user ? (
   <>

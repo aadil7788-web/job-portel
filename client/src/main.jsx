@@ -14,7 +14,7 @@ createRoot(document.getElementById('root')).render(
       
       <BrowserRouter>
         <App />
-        <Toaster />
+        <Toaster position='top-right'reverseOrder={false} />
       </BrowserRouter>
     </Provider>
   </StrictMode>

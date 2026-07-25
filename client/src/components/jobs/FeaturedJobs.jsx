@@ -16,14 +16,14 @@ const FeaturedJobs = () => {
           {allJobs.map((job) => (
             <JobCard key={job._id} job={job} />
           ))}
-        
+        </div>
  <div className="flex items-center justify-center mt-10 ">
           <button className="flex  px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-red-600 transition duration-300">
             View All Jobs →
           </button>
         </div>
 
-        </div>
+        
       </div>
     </section>
   );
