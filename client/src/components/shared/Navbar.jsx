@@ -42,24 +42,64 @@ const handleLogout = async () => {
         </h1>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8 font-medium">
-          <Link to="/" className="hover:text-red-500 transition">
-            Home
-          </Link>
+<div className="hidden md:flex items-center gap-8 font-medium">
+  {user?.role === "student" ? (
+    <>
+      <Link to="/" className="hover:text-red-500 transition">
+        Home
+      </Link>
 
-          <Link to="/jobs" className="hover:text-red-500 transition">
-            Jobs
-          </Link>
+      <Link to="/jobs" className="hover:text-red-500 transition">
+        Jobs
+      </Link>
 
-          <Link to="/browse" className="hover:text-red-500 transition">
-            Browse
-          </Link>
-            {user && user.role === "student" && (
-    <Link to="/applied-jobs" className="hover:text-red-500 transition">
-      Applied Jobs
-    </Link>
+      <Link to="/browse" className="hover:text-red-500 transition">
+        Browse
+      </Link>
+
+      <Link to="/applied-jobs" className="hover:text-red-500 transition">
+        Applied Jobs
+      </Link>
+    </>
+  ) : user?.role === "recruiter" ? (
+    <>
+      <Link
+        to="/admin/dashboard"
+        className="hover:text-red-500 transition"
+      >
+        Dashboard
+      </Link>
+
+      <Link
+        to="/admin/companies"
+        className="hover:text-red-500 transition"
+      >
+        Companies
+      </Link>
+
+      <Link
+        to="/admin/jobs"
+        className="hover:text-red-500 transition"
+      >
+        Jobs
+      </Link>
+    </>
+  ) : (
+    <>
+      <Link to="/" className="hover:text-red-500 transition">
+        Home
+      </Link>
+
+      <Link to="/jobs" className="hover:text-red-500 transition">
+        Jobs
+      </Link>
+
+      <Link to="/browse" className="hover:text-red-500 transition">
+        Browse
+      </Link>
+    </>
   )}
-        </div>
+</div>
 
         {/* Desktop Buttons */}
         

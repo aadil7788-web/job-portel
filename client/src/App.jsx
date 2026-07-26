@@ -12,6 +12,9 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import JobDescription from "./pages/JobDescription";
 import AppliedJobs from "./pages/AppliedJobs";
+import Companies from "./components/admin/Companies";
+import CreateCompany from "./components/admin/CreateCompany";
+import CompanySetup from "./components/admin/CompanySetup";
 
 const App = () => {
   const dispatch = useDispatch();   // ✅ App ke andar
@@ -44,6 +47,9 @@ const App = () => {
         <Route path="/signup" element={<Signup />} />
         <Route path="/description/:id" element={<JobDescription />} />
         <Route path="/applied-jobs" element={<AppliedJobs />} />
+        <Route path="/admin/companies" element={<Companies />} />
+        <Route path="/admin/companies/create" element={<CreateCompany />} />
+        <Route path="/admin/company/:id" element={<CompanySetup />} />
       </Routes>
 
       <Footer />

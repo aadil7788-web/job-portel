@@ -40,7 +40,7 @@ export const registerCompany = async (req, res) => {
 
 export const getCompanies = async (req, res) => {
   try {
-    const userId = req.id;
+     const userId = req.id;
 
     const companies = await Company.find({ userId }).sort({
       createdAt: -1,
@@ -52,7 +52,7 @@ export const getCompanies = async (req, res) => {
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("ERROR:",error);
 
     return res.status(500).json({
       message: "Server Error",
