@@ -2,12 +2,13 @@ import express from "express";
 import { register, login, logout } from "../controllers/authController.js";
 import { isAuthenticated } from "../middleware/authMiddleware.js";
 import { getProfile } from "../controllers/authController.js";
-import { updateProfile } from "../controllers/authController.js";   
+import { updateProfile, forgotPassword, resetPassword } from "../controllers/authController.js";   
 import { singleUpload } from "../middleware/multer.js";
 import { getCompanies, registerCompany, getCompanyById, updateCompany } from "../controllers/companyController.js";
 import { createJob, getAdminJobs, getAllJobs, getJobById } from "../controllers/jobControllers.js";
-import { applyJob, getAppliedJobs, getApplicants, updateStatus } from "../controllers/applicationController.js";
-
+import { applyJob, getAppliedJobs, getApplicants, updateStatus, } from "../controllers/applicationController.js";
+import { updateJob } from "../controllers/jobControllers.js"
+import { deleteJob} from "../controllers/jobControllers.js"
 const router = express.Router();
 
 router.post("/register", register);
@@ -25,10 +26,15 @@ router.post("/job/create", isAuthenticated, createJob);
 router.get("/jobs", isAuthenticated, getAllJobs);
 router.get("/job/:id", isAuthenticated, getJobById);
 router.get("/admin/jobs", isAuthenticated, getAdminJobs);
+router.put("/job/:id", isAuthenticated, updateJob);
+router.delete("/job/:id", isAuthenticated, deleteJob);
 
 router.post("/job/apply/:id", isAuthenticated, applyJob);
 router.get("/applied/jobs", isAuthenticated, getAppliedJobs);
 router.get("/job/:id/applicants", isAuthenticated, getApplicants);
 router.post("/application/status/:id/update",isAuthenticated,updateStatus);
+
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password/:token", resetPassword);
 
 export default router;

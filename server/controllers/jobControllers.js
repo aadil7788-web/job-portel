@@ -110,11 +110,89 @@ export const getAdminJobs = async (req, res) => {
       created_by: req.id,
     })
       .populate("company")
+      .populate("applications")
       .sort({ createdAt: -1 });
 
     return res.status(200).json({
       success: true,
       jobs,
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+export const updateJob = async (req, res) => {
+  try {
+    const {
+      title,
+      description,
+      requirements,
+      salary,
+      location,
+      experienceLevel,
+      jobType,
+      position,
+      companyId,
+    } = req.body;
+
+    const job = await Job.findById(req.params.id);
+
+    if (!job) {
+      return res.status(404).json({
+        success: false,
+        message: "Job not found",
+      });
+    }
+
+    job.title = title;
+    job.description = description;
+    job.requirements = requirements.split(",");
+    job.salary = salary;
+    job.location = location;
+    job.experienceLevel = experienceLevel;
+    job.jobType = jobType;
+    job.position = position;
+    job.company = companyId;
+
+    await job.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Job updated successfully",
+      job,
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+export const deleteJob = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const job = await Job.findById(id);
+
+    if (!job) {
+      return res.status(404).json({
+        success: false,
+        message: "Job not found",
+      });
+    }
+
+    await Job.findByIdAndDelete(id);
+
+    return res.status(200).json({
+      success: true,
+      message: "Job deleted successfully",
     });
   } catch (error) {
     console.error(error);

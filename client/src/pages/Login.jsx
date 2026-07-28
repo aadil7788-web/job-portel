@@ -88,6 +88,14 @@ const submitHandler = async (e) => {
   placeholder="Enter your password"
   className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-200"
 />
+<div className="text-right mb-4">
+  <Link
+    to="/forgot-password"
+    className="text-blue-600 hover:underline"
+  >
+    Forgot Password?
+  </Link>
+</div>
 
           </div>
 

@@ -83,6 +83,12 @@ const handleLogout = async () => {
       >
         Jobs
       </Link>
+      <Link
+  to="/admin/jobs/create"
+  className="hover:text-red-500 transition"
+>
+  Create Job
+</Link>
     </>
   ) : (
     <>
@@ -146,24 +152,67 @@ const handleLogout = async () => {
       {menuOpen && (
         <div className="md:hidden px-4 pb-4 flex flex-col gap-4 bg-white shadow-md">
 
-          <Link to="/" onClick={() => setMenuOpen(false)}>
-            Home
-          </Link>
+         {user?.role === "recruiter" ? (
+  <>
+    <Link
+      to="/admin/dashboard"
+      onClick={() => setMenuOpen(false)}
+    >
+      Dashboard
+    </Link>
 
-          <Link to="/jobs" onClick={() => setMenuOpen(false)}>
-            Jobs
-          </Link>
+    <Link
+      to="/admin/companies"
+      onClick={() => setMenuOpen(false)}
+    >
+      Companies
+    </Link>
 
-          <Link to="/browse" onClick={() => setMenuOpen(false)}>
-            Browse
-          </Link>
-          {user && user.role === "student" && (
-  <Link
-    to="/applied-jobs"
-    onClick={() => setMenuOpen(false)}
-  >
-    Applied Jobs
-  </Link>
+    <Link
+      to="/admin/jobs"
+      onClick={() => setMenuOpen(false)}
+    >
+      Jobs
+    </Link>
+    <Link
+      to="/admin/jobs/create"
+      onClick={() => setMenuOpen(false)}
+    >
+      Create Job
+    </Link>
+  </>
+) : (
+  <>
+    <Link
+      to="/"
+      onClick={() => setMenuOpen(false)}
+    >
+      Home
+    </Link>
+
+    <Link
+      to="/jobs"
+      onClick={() => setMenuOpen(false)}
+    >
+      Jobs
+    </Link>
+
+    <Link
+      to="/browse"
+      onClick={() => setMenuOpen(false)}
+    >
+      Browse
+    </Link>
+
+    {user && (
+      <Link
+        to="/applied-jobs"
+        onClick={() => setMenuOpen(false)}
+      >
+        Applied Jobs
+      </Link>
+    )}
+  </>
 )}
 
   {user ? (

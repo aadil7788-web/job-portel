@@ -15,6 +15,16 @@ import AppliedJobs from "./pages/AppliedJobs";
 import Companies from "./components/admin/Companies";
 import CreateCompany from "./components/admin/CreateCompany";
 import CompanySetup from "./components/admin/CompanySetup";
+import CreatesJobs from "./components/admin/CreatesJobs";
+import Applicants from "./components/admin/Applicant";
+import AdminJobs from "./components/admin/AdminJobs";
+import AdminDashboard from "./components/admin/AdminDashboard";
+import EditJob from "./components/admin/EditJob";
+import ProtectedRoute from "./components/shared/ProtectedRoute";
+import RecruiterRoute from "./components/shared/RecruiterRoute";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+import Jobs from "./pages/Jobs";
 
 const App = () => {
   const dispatch = useDispatch();   // ✅ App ke andar
@@ -38,22 +48,32 @@ const App = () => {
   }, [dispatch]);
 
   return (
-    <>
-      <Navbar />
+      <div className="min-h-screen flex flex-col">
+      <Navbar className="min-h-screen flex flex-col" />
 
-      <Routes>
+      <main className="flex-1">
+        <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/description/:id" element={<JobDescription />} />
-        <Route path="/applied-jobs" element={<AppliedJobs />} />
-        <Route path="/admin/companies" element={<Companies />} />
-        <Route path="/admin/companies/create" element={<CreateCompany />} />
-        <Route path="/admin/company/:id" element={<CompanySetup />} />
+        <Route path="/applied-jobs" element={<ProtectedRoute> <AppliedJobs /> </ProtectedRoute>} />
+        <Route path="/admin/companies" element={<RecruiterRoute><Companies /></RecruiterRoute>} />
+        <Route path="/admin/companies/create" element={<RecruiterRoute><CreateCompany /> </RecruiterRoute>} />
+        <Route path="/admin/company/:id" element={<RecruiterRoute> <CompanySetup /> </RecruiterRoute>} />
+        <Route path="/admin/jobs/create" element={<RecruiterRoute> <CreatesJobs /> </RecruiterRoute>}/>
+        <Route path="/admin/jobs/:id/applicants" element={ <RecruiterRoute> <Applicants /> </RecruiterRoute>}/>
+        <Route path="/admin/jobs" element={<RecruiterRoute><AdminJobs /></RecruiterRoute>} />
+        <Route path="/admin/dashboard" element={ <RecruiterRoute><AdminDashboard /></RecruiterRoute>} />
+        <Route path="/admin/jobs/edit/:id" element={<RecruiterRoute> <EditJob /> </RecruiterRoute>} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
+        <Route path="/jobs" element={<Jobs />} />
       </Routes>
+      </main>
 
       <Footer />
-    </>
+    </div>
   );
 };
 
