@@ -8,7 +8,8 @@ import { getCompanies, registerCompany, getCompanyById, updateCompany } from "..
 import { createJob, getAdminJobs, getAllJobs, getJobById } from "../controllers/jobControllers.js";
 import { applyJob, getAppliedJobs, getApplicants, updateStatus, } from "../controllers/applicationController.js";
 import { updateJob } from "../controllers/jobControllers.js"
-import { deleteJob} from "../controllers/jobControllers.js"
+import { deleteJob, getDashboardStats} from "../controllers/jobControllers.js"
+
 const router = express.Router();
 
 router.post("/register", register);
@@ -36,5 +37,6 @@ router.post("/application/status/:id/update",isAuthenticated,updateStatus);
 
 router.post("/forgot-password", forgotPassword);
 router.post("/reset-password/:token", resetPassword);
+router.get ("/dashboard/stats", isAuthenticated, getDashboardStats)
 
 export default router;

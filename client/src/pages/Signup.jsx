@@ -79,6 +79,7 @@ const submitHandler = async (e) => {
   <input
     type="email"
     name="email"
+    autoComplete='email'
     value={input.email}
     onChange={changeEventHandler}
     placeholder="Enter your email"
@@ -115,28 +116,14 @@ const submitHandler = async (e) => {
     className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
   />
 </div>
-      {/* Role */}
-<div>
-  <label className="block mb-2 font-medium">
-    Role
-  </label>
-
-  <select
-    name="role"
-    value={input.role}
-    onChange={changeEventHandler}
-    className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
-  >
-    <option value="student">Student</option>
-    <option value="recruiter">Recruiter</option>
-  </select>
-</div>
-      {/* Signup Button */}
 <button
   type="submit"
   disabled={loading}
-  
-  className="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition"
+  className={`w-full py-3 rounded-lg text-white font-semibold transition ${
+    loading
+      ? "bg-blue-400 cursor-not-allowed"
+      : "bg-blue-500 hover:bg-blue-600"
+  }`}
 >
   {loading ? "Creating Account..." : "Signup"}
  

@@ -1,6 +1,15 @@
 import { FiSearch } from "react-icons/fi";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const HeroSection = () => {
+  const [query, setQuery] = useState("");
+    const navigate = useNavigate();
+    const searchHandler = () => {
+  if (!query.trim()) return;
+
+  navigate(`/browse?keyword=${query}`);
+};
   const keywords = [
     "React",
     "Node.js",
@@ -37,12 +46,15 @@ const HeroSection = () => {
 
           <input
             type="text"
+             value={query}
+             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search jobs, companies..."
             className="flex-1 px-5 py-4 outline-none"
           />
 
-          <button className="bg-red-500 hover:bg-cyan-600 text-white px-8 py-4 flex items-center justify-center gap-2 transition">
-            <FiSearch size={20} />
+          <button onClick={searchHandler}  className="bg-red-500 hover:bg-cyan-600 text-white px-8 py-4 flex items-center justify-center gap-2 transition">
+            
+            
             Search
           </button>
 

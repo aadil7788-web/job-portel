@@ -15,6 +15,8 @@ const [input, setInput] = useState({
   description: "",
   website: "",
   location: "",
+  file: null,
+  logo: ""
 });
 
 const [loading, setLoading] = useState(false);
@@ -30,6 +32,8 @@ useEffect(() => {
           description: res.data.company.description || "",
           website: res.data.company.website || "",
           location: res.data.company.location || "",
+          file:null,
+          logo: res.data.company.logo || "",
         });
       }
     } catch (error) {
@@ -51,7 +55,22 @@ const submitHandler = async (e) => {
   setLoading(true);
 
   try {
-    const res = await API.put(`/company/${id}`, input);
+    const formData = new FormData();
+
+    formData.append("name", input.name);
+    formData.append("description", input.description);
+    formData.append("website", input.website);
+    formData.append("location", input.location);
+
+    if (input.file) {
+      formData.append("file", input.file);
+    }
+
+    const res = await API.put(`/company/${id}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
 
     if (res.data.success) {
       toast.success(res.data.message);
@@ -101,6 +120,19 @@ const submitHandler = async (e) => {
           placeholder="Location"
           className="w-full border p-3 rounded-lg"
         />
+  <input
+  type="file"
+  accept="image/*"
+  onChange={(e) => {
+    const file = e.target.files[0];
+    if(file){
+    setInput({
+      ...input,
+      file,logo: URL.createObjectURL(file),
+    })
+  }
+  }}
+/>
 
         <textarea
           name="description"

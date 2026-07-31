@@ -1,4 +1,7 @@
+
 import Job from "../models/jobModel.js";
+import Application from "../models/applicationModel.js";
+import Company from "../models/companyModels.js";
 
 export const createJob = async (req, res) => {
   try {
@@ -61,7 +64,26 @@ export const createJob = async (req, res) => {
 
 export const getAllJobs = async (req, res) => {
   try {
-    const jobs = await Job.find()
+    const keyword = req.query.keyword || "";
+
+    const query = {
+      $or: [
+        {
+          title: {
+            $regex: keyword,
+            $options: "i",
+          },
+        },
+        {
+          description: {
+            $regex: keyword,
+            $options: "i",
+          },
+        },
+      ],
+    };
+
+    const jobs = await Job.find(query)
       .populate("company")
       .sort({ createdAt: -1 });
 
@@ -196,6 +218,45 @@ export const deleteJob = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+export const getDashboardStats = async (req, res) => {
+  try {
+    const recruiterId = req.id;
+
+    const totalJobs = await Job.countDocuments({
+      created_by: recruiterId,
+    });
+
+    const jobs = await Job.find({
+      created_by: recruiterId,
+    }).select("_id");
+
+    const jobIds = jobs.map((job) => job._id);
+
+    const totalApplications = await Application.countDocuments({
+      job: { $in: jobIds },
+    });
+
+    const totalCompanies = await Company.countDocuments({
+      userId: recruiterId,
+    });
+
+    return res.status(200).json({
+      success: true,
+      stats: {
+        totalJobs,
+        totalApplications,
+        totalCompanies,
+      },
+    });
+  } catch (error) {
+    console.log(error);
 
     return res.status(500).json({
       success: false,

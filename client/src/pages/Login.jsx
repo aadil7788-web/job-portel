@@ -30,16 +30,14 @@ const submitHandler = async (e) => {
 
     if (res.data.success) {
       dispatch(setUser(res.data.user));
-      toast.success(res.data.message);
+      toast.success("welcome back!");
       navigate("/");
-      setLoading(false);
     }
   } catch (error) {
-    setLoading(false);
     toast.error(
       error.response?.data?.message || error.message
     );
-  }
+  } setLoading(false);
 };
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
@@ -66,6 +64,7 @@ const submitHandler = async (e) => {
            <input
   type="email"
   name="email"
+  autoComplete="email"
   value={input.email}
   onChange={changeEventHandler}
   placeholder="Enter your email"
@@ -83,6 +82,7 @@ const submitHandler = async (e) => {
             <input
   type="password"
   name="password"
+  autoComplete="current-password"
   value={input.password}
   onChange={changeEventHandler}
   placeholder="Enter your password"
@@ -101,14 +101,16 @@ const submitHandler = async (e) => {
 
           {/* Login Button */}
           <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition"
-            
-          >
-            Login
-            {loading && <span className="ml-2">Loading...</span>}
-          </button>
+  type="submit"
+  disabled={loading}
+  className={`w-full py-3 rounded-lg text-white font-semibold transition ${
+    loading
+      ? "bg-blue-400 cursor-not-allowed"
+      : "bg-blue-500 hover:bg-blue-600"
+  }`}
+>
+  {loading ? "Logging in..." : "Login"}
+</button>
 
         </form>
 

@@ -14,8 +14,6 @@ useEffect(() => {
     try {
       const res = await API.get("/companies");
 
-      console.log("Companies API:", res.data);
-
       if (res.data.success) {
         dispatch(setCompanies(res.data.companies));
       }

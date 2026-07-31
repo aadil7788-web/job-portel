@@ -25,9 +25,13 @@ import RecruiterRoute from "./components/shared/RecruiterRoute";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import Jobs from "./pages/Jobs";
+import Browse from "./pages/Browse";
+import NotFound from "./pages/NotFound";
+import { useSelector } from "react-redux";
+import Loader from "./components/shared/Loader";
 
 const App = () => {
-  const dispatch = useDispatch();   // ✅ App ke andar
+  const dispatch = useDispatch();   
 
   useEffect(() => {
     const fetchCurrentUser = async () => {
@@ -46,7 +50,11 @@ const App = () => {
 
     fetchCurrentUser();
   }, [dispatch]);
+const { loading } = useSelector((store) => store.auth);
 
+if (loading) {
+  return <Loader />;
+}
   return (
       <div className="min-h-screen flex flex-col">
       <Navbar className="min-h-screen flex flex-col" />
@@ -68,7 +76,9 @@ const App = () => {
         <Route path="/admin/jobs/edit/:id" element={<RecruiterRoute> <EditJob /> </RecruiterRoute>} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
-        <Route path="/jobs" element={<Jobs />} />
+        <Route path="/jobs" element={<ProtectedRoute><Jobs /></ProtectedRoute>} />
+        <Route path="/browse" element={<ProtectedRoute><Browse /></ProtectedRoute>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       </main>
 

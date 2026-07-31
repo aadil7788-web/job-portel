@@ -45,9 +45,9 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      <h2 className="text-2xl font-bold mb-4">
-        Recent Jobs
-      </h2>
+      <p className="text-sm text-gray-400">
+  {new Date(jobs.createdAt).toLocaleDateString()}
+</p>
 
       <div className="space-y-4">
         {jobs.slice(0, 5).map((job) => (

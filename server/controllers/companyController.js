@@ -42,7 +42,7 @@ export const getCompanies = async (req, res) => {
   try {
      const userId = req.id;
 
-    const companies = await Company.find({ userId }).sort({
+    const companies = await Company.find().sort({
       createdAt: -1,
     });
 
@@ -92,7 +92,6 @@ export const getCompanyById = async (req, res) => {
 export const updateCompany = async (req, res) => {
   try {
     const { name, description, website, location } = req.body;
-
     const file = req.file;
     let logo = "";
 
@@ -105,7 +104,7 @@ export const updateCompany = async (req, res) => {
           folder: "job-portal/company-logo",
         }
       );
-
+console.log("Cloudinary Response:", cloudResponse);
       logo = cloudResponse.secure_url;
     }
 
@@ -133,7 +132,7 @@ export const updateCompany = async (req, res) => {
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("update company Error:",error);
 
     return res.status(500).json({
       message: "Server Error",

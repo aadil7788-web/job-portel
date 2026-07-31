@@ -1,8 +1,9 @@
 import JobSearch from "../components/jobs/JobSearch";
-import JobFilter from "../components/jobs/JobFilter";
 import JobList from "../components/jobs/JobList";
+import useGetAllJobs from "../hooks/useGetAllJobs";
 
 const Jobs = () => {
+   useGetAllJobs();
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
       <h1 className="text-3xl font-bold mb-8">
@@ -13,7 +14,7 @@ const Jobs = () => {
         {/* Filters */}
         <div className="lg:col-span-1">
           <JobSearch />
-          <JobFilter />
+          
         </div>
 
         {/* Jobs */}

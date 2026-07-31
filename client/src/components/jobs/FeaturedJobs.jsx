@@ -1,8 +1,6 @@
 import JobCard from "./JobCard";
 import { useSelector } from "react-redux";
 
-
-
 const FeaturedJobs = () => {
   const { allJobs } = useSelector((store) => store.job);
   return (
@@ -23,7 +21,6 @@ const FeaturedJobs = () => {
           </button>
         </div>
 
-        
       </div>
     </section>
   );
