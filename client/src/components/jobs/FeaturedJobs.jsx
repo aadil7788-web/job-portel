@@ -1,7 +1,9 @@
 import JobCard from "./JobCard";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const FeaturedJobs = () => {
+  const navigate = useNavigate();
   const { allJobs } = useSelector((store) => store.job);
   return (
     <section className="py-20 bg-gray-50">
@@ -16,7 +18,10 @@ const FeaturedJobs = () => {
           ))}
         </div>
  <div className="flex items-center justify-center mt-10 ">
-          <button className="flex  px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-red-600 transition duration-300">
+          <button
+            className="flex  px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition duration-300"
+            onClick={() => navigate("/jobs")}
+          >
             View All Jobs →
           </button>
         </div>
