@@ -9,15 +9,13 @@ import cors from "cors";
 dotenv.config();
 connectDB();
 
-
-
 const app = express();
 
 app.use(
   cors({
     origin:
       process.env.NODE_ENV === "production"
-        ? process.env.FRONTEND_URL
+        ? process.env.CLIENT_URL
         : "http://localhost:5173",
     credentials: true,
   })
@@ -32,7 +30,7 @@ app.get("/", (req, res) => {
   res.send("Job Portal API is Running ");
 });
 
-const PORT = process.envPORT || 5000;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
