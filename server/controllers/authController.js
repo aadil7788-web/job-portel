@@ -97,10 +97,15 @@ export const login = async (req, res) => {
       }
     );
 
-    return res.status(200).cookie("token",token,{
-        maxAge: 24 * 60 * 60 * 1000,
-        httpOnly: true,
-    })
+  return res.status(200).cookie("token", token, {
+  maxAge: 24 * 60 * 60 * 1000,
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite:
+    process.env.NODE_ENV === "production"
+      ? "none"
+      : "lax",
+})
      .json({
       message: "Login Successful",
       success: true,
@@ -128,6 +133,11 @@ export const login = async (req, res) => {
     .cookie("token", "", {
       maxAge: 0,
       httpOnly: true,
+      secure:process.env.NODE_ENV === "production",
+      sameSite:
+      process.env.NODE_ENV === "production"
+      ? "none"
+      : "lax"
     })
     .status(200)
     .json({

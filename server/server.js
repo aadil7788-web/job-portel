@@ -13,10 +13,15 @@ connectDB();
 
 const app = express();
 
-app.use (cors({
-  origin: "http://localhost:5173", // Replace with your frontend URL
-  credentials: true, // Allow cookies to be sent
-}));
+app.use(
+  cors({
+    origin:
+      process.env.NODE_ENV === "production"
+        ? process.env.FRONTEND_URL
+        : "http://localhost:5173",
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());  
@@ -27,7 +32,7 @@ app.get("/", (req, res) => {
   res.send("Job Portal API is Running ");
 });
 
-const PORT = 5000;
+const PORT = process.envPORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
