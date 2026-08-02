@@ -57,12 +57,12 @@ const JobCard = ({ job }) => {
 </div>
 
       {/* Buttons */}
-    <button
-  onClick={() => navigate(`/description/${job._id}`)}
-  className="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold"
->
-  View Details
-</button>
+      <button
+    onClick={() => navigate(`/description/${job._id}`)}
+    className="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold"
+  >
+    View Details
+  </button>
 
     </div>
   );

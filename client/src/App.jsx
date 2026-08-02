@@ -64,7 +64,7 @@ if (loading) {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/description/:id" element={<JobDescription />} />
+        <Route path="/description/:id" element={<ProtectedRoute> <JobDescription /> </ProtectedRoute>} />
         <Route path="/applied-jobs" element={<ProtectedRoute> <AppliedJobs /> </ProtectedRoute>} />
         <Route path="/admin/companies" element={<RecruiterRoute><Companies /></RecruiterRoute>} />
         <Route path="/admin/companies/create" element={<RecruiterRoute><CreateCompany /> </RecruiterRoute>} />
