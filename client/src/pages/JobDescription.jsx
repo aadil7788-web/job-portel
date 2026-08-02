@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast"; 
+import { USER_API_END_POINT } from "../utils/constant";
 
 // Import the applyJobHandler function
 
@@ -16,7 +17,7 @@ const { id } = useParams();
     const fetchJob = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/v1/user/job/${id}`,
+          `${USER_API_END_POINT}/job/${id}`,
           {
             withCredentials: true,
           }
@@ -40,7 +41,7 @@ const { id } = useParams();
   const applyJobHandler = async () => {
   try {
     const res = await axios.post(
-      `http://localhost:5000/api/v1/user/job/apply/${id}`,
+      `${USER_API_END_POINT}/job/apply/${id}`,
       {},
       {
         withCredentials: true,
