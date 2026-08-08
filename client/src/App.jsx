@@ -76,7 +76,7 @@ if (loading) {
         <Route path="/admin/jobs/edit/:id" element={<RecruiterRoute> <EditJob /> </RecruiterRoute>} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
-        <Route path="/jobs" element={<ProtectedRoute><Jobs /></ProtectedRoute>} />
+        <Route path="/jobs" element={<Jobs />} />
         <Route path="/browse" element={<ProtectedRoute><Browse /></ProtectedRoute>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
