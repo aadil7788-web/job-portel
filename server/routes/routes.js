@@ -24,7 +24,7 @@ router.get("/company/:id", isAuthenticated, getCompanyById);
 router.put("/company/:id", isAuthenticated, singleUpload, updateCompany);
 
 router.post("/job/create", isAuthenticated, createJob);
-router.get("/jobs", isAuthenticated, getAllJobs);
+router.get("/jobs",getAllJobs);
 router.get("/job/:id", isAuthenticated, getJobById);
 router.get("/admin/jobs", isAuthenticated, getAdminJobs);
 router.put("/job/:id", isAuthenticated, updateJob);
