@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import logout from "./redux/authSlice";
 import { setUser } from "./redux/authSlice";
 import API from "./utils/axios";
 import { setLoading } from "./redux/authSlice";
@@ -65,7 +64,7 @@ if (loading) {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/description/:id" element={<ProtectedRoute> <JobDescription /> </ProtectedRoute>} />
-        <Route path="/applied-jobs" element={<ProtectedRoute> <AppliedJobs /> </ProtectedRoute>} />
+        <Route path="/applied-jobs" element={ <AppliedJobs /> } />
         <Route path="/admin/companies" element={<RecruiterRoute><Companies /></RecruiterRoute>} />
         <Route path="/admin/companies/create" element={<RecruiterRoute><CreateCompany /> </RecruiterRoute>} />
         <Route path="/admin/company/:id" element={<RecruiterRoute> <CompanySetup /> </RecruiterRoute>} />
