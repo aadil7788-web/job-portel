@@ -13,6 +13,7 @@ const Signup = () => {
   role: "student",
 });
 const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 const navigate = useNavigate();
 
 const changeEventHandler = (e) => {
@@ -41,107 +42,199 @@ const submitHandler = async (e) => {
   }
 };
   return (
-    <div>
-      <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-  <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
+     <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 px-4 py-10 flex items-center justify-center">
 
-    <h2 className="text-3xl font-bold text-center mb-2">
-      Create Account
-    </h2>
+      {/* Background Glow */}
+      <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
 
-    <p className="text-center text-gray-500 mb-6">
-      Register to Job Portal
-    </p>
+      <div className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-purple-500/20 blur-3xl" />
 
-   <form onSubmit={submitHandler} className="space-y-4">
+      {/* Signup Card */}
+      <div className="relative w-full max-w-lg rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
 
-      {/* Full Name */}
-<div>
-  <label className="block mb-2 font-medium">
-    Full Name
-  </label>
+        {/* Logo */}
+        <div className="mb-5 flex justify-center">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg shadow-blue-500/30">
+            <span className="text-2xl font-bold text-white">
+              J
+            </span>
+          </div>
+        </div>
 
-  <input
-    type="text"
-    name="fullName"
-    value={input.fullName}
-    onChange={changeEventHandler}
-    placeholder="Enter your full name"
-    className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
-  />
-</div>
-      {/* Email */}
-<div>
-  <label className="block mb-2 font-medium">
-    Email
-  </label>
+        {/* Heading */}
+        <div className="mb-7 text-center">
+          <h1 className="text-3xl font-bold text-white">
+            Create Account
+          </h1>
 
-  <input
-    type="email"
-    name="email"
-    autoComplete='email'
-    value={input.email}
-    onChange={changeEventHandler}
-    placeholder="Enter your email"
-    className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
-  />
-</div>
-      {/* Phone */}
-<div>
-  <label className="block mb-2 font-medium">
-    Phone Number
-  </label>
+          <p className="mt-2 text-sm text-gray-400">
+            Join our Job Portal and find your next opportunity
+          </p>
+        </div>
 
-  <input
-    type="text"
-    name="phoneNumber"
-    value={input.phoneNumber}
-    onChange={changeEventHandler}
-    placeholder="Enter your phone number"
-    className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
-  />
-</div>
-      {/* Password */}
-<div>
-  <label className="block mb-2 font-medium">
-    Password
-  </label>
+        <form onSubmit={submitHandler} className="space-y-4">
 
-  <input
-    type="password"
-    name="password"
-    value={input.password}
-    onChange={changeEventHandler}
-    placeholder="Enter your password"
-    className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
-  />
-</div>
-<button
-  type="submit"
-  disabled={loading}
-  className={`w-full py-3 rounded-lg text-white font-semibold transition ${
-    loading
-      ? "bg-blue-400 cursor-not-allowed"
-      : "bg-blue-500 hover:bg-blue-600"
-  }`}
->
-  {loading ? "Creating Account..." : "Signup"}
- 
-</button>
-    </form>
+          {/* Full Name */}
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-300">
+              Full Name
+            </label>
 
-    <p className="text-center mt-6">
-      Already have an account?{" "}
-      <Link
-        to="/login"
-        className="text-blue-500 font-semibold"
-      >
-        Login
-      </Link>
-    </p>
+            <input
+              type="text"
+              name="fullName"
+              value={input.fullName}
+              onChange={changeEventHandler}
+              placeholder="Enter your full name"
+              required
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+            />
+          </div>
 
-  </div>
-</div>
+          {/* Email */}
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-300">
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              name="email"
+              value={input.email}
+              onChange={changeEventHandler}
+              placeholder="you@example.com"
+              autoComplete="email"
+              required
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+            />
+          </div>
+
+          {/* Phone */}
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-300">
+              Phone Number
+            </label>
+
+            <input
+              type="tel"
+              name="phoneNumber"
+              value={input.phoneNumber}
+              onChange={changeEventHandler}
+              placeholder="Enter your phone number"
+              required
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+            />
+          </div>
+
+          {/* Password */}
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-300">
+              Password
+            </label>
+
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                value={input.password}
+                onChange={changeEventHandler}
+                placeholder="Create a password"
+                autoComplete="new-password"
+                required
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 pr-12 text-white placeholder-gray-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-white"
+              >
+                {showPassword ? "🙈" : "👁️"}
+              </button>
+            </div>
+          </div>
+
+          {/* Role */}
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-300">
+              Register As
+            </label>
+
+            <div className="grid grid-cols-2 gap-3">
+
+              <label
+                className={`cursor-pointer rounded-xl border p-3 text-center transition ${
+                  input.role === "student"
+                    ? "border-blue-500 bg-blue-500/10 text-blue-400"
+                    : "border-white/10 bg-white/5 text-gray-400 hover:bg-white/10"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="role"
+                  value="student"
+                  checked={input.role === "student"}
+                  onChange={changeEventHandler}
+                  className="hidden"
+                />
+
+                <span className="font-medium">
+                  Student
+                </span>
+              </label>
+
+              <label
+                className={`cursor-pointer rounded-xl border p-3 text-center transition ${
+                  input.role === "recruiter"
+                    ? "border-blue-500 bg-blue-500/10 text-blue-400"
+                    : "border-white/10 bg-white/5 text-gray-400 hover:bg-white/10"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="role"
+                  value="recruiter"
+                  checked={input.role === "recruiter"}
+                  onChange={changeEventHandler}
+                  className="hidden"
+                />
+
+                <span className="font-medium">
+                  Recruiter
+                </span>
+              </label>
+
+            </div>
+          </div>
+
+          {/* Signup Button */}
+          <button
+            type="submit"
+            disabled={loading}
+            className={`mt-2 w-full rounded-xl py-3.5 font-semibold text-white shadow-lg transition ${
+              loading
+                ? "cursor-not-allowed bg-blue-400"
+                : "bg-gradient-to-r from-blue-500 to-indigo-600 shadow-blue-500/20 hover:scale-[1.01] hover:from-blue-600 hover:to-indigo-700 active:scale-[0.99]"
+            }`}
+          >
+            {loading ? "Creating Account..." : "Create Account"}
+          </button>
+
+        </form>
+
+        {/* Login */}
+        <p className="mt-6 text-center text-sm text-gray-400">
+          Already have an account?{" "}
+
+          <Link
+            to="/login"
+            className="font-semibold text-blue-400 transition hover:text-blue-300"
+          >
+            Login
+          </Link>
+        </p>
+
+      </div>
     </div>
   )
 }
