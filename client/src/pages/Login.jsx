@@ -40,88 +40,122 @@ const submitHandler = async (e) => {
   } setLoading(false);
 };
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 px-4 flex items-center justify-center">
+
+      {/* Background Glow */}
+      <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
+
+      <div className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-purple-500/20 blur-3xl" />
+
+      {/* Login Card */}
+      <div className="relative w-full max-w-md rounded-3xl border border-white/10 bg-white/10 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
+
+        {/* Logo */}
+        <div className="mb-6 flex justify-center">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg shadow-blue-500/30">
+            <span className="text-2xl font-bold text-white">
+              J
+            </span>
+          </div>
+        </div>
 
         {/* Heading */}
-        <h2 className="text-3xl font-bold text-center mb-2">
-          Welcome Back
-        </h2>
+        <div className="mb-8 text-center">
+          <h2 className="text-3xl font-bold text-white">
+            Welcome Back
+          </h2>
 
-        <p className="text-center text-gray-500 mb-6">
-          Login to your Job Portal account
-        </p>
+          <p className="mt-2 text-sm text-gray-400">
+            Login to your Job Portal account
+          </p>
+        </div>
 
         {/* Form */}
         <form onSubmit={submitHandler} className="space-y-5">
 
           {/* Email */}
           <div>
-            <label className="block mb-2 font-medium">
-              Email
+            <label className="mb-2 block text-sm font-medium text-gray-300">
+              Email Address
             </label>
 
-           <input
-  type="email"
-  name="email"
-  autoComplete="email"
-  value={input.email}
-  onChange={changeEventHandler}
-  placeholder="Enter your email"
-  className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-200"
-/>
-
+            <input
+              type="email"
+              name="email"
+              autoComplete="email"
+              value={input.email}
+              onChange={changeEventHandler}
+              placeholder="Enter your email"
+              required
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+            />
           </div>
 
           {/* Password */}
           <div>
-            <label className="block mb-2 font-medium">
-              Password
-            </label>
+            <div className="mb-2 flex items-center justify-between">
 
-            <input
-  type="password"
-  name="password"
-  autoComplete="current-password"
-  value={input.password}
-  onChange={changeEventHandler}
-  placeholder="Enter your password"
-  className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-200"
-/>
-<div className="text-right mb-4">
-  <Link
-    to="/forgot-password"
-    className="text-blue-600 hover:underline"
-  >
-    Forgot Password?
-  </Link>
-</div>
+              <label className="text-sm font-medium text-gray-300">
+                Password
+              </label>
 
+              <Link
+                to="/forgot-password"
+                className="text-sm text-blue-400 transition hover:text-blue-300"
+              >
+                Forgot Password?
+              </Link>
+
+            </div>
+
+            <div className="relative">
+
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                autoComplete="current-password"
+                value={input.password}
+                onChange={changeEventHandler}
+                placeholder="Enter your password"
+                required
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 pr-12 text-white placeholder-gray-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-white"
+              >
+                {showPassword ? "🙈" : "👁️"}
+              </button>
+
+            </div>
           </div>
 
           {/* Login Button */}
           <button
-  type="submit"
-  disabled={loading}
-  className={`w-full py-3 rounded-lg text-white font-semibold transition ${
-    loading
-      ? "bg-blue-400 cursor-not-allowed"
-      : "bg-blue-500 hover:bg-blue-600"
-  }`}
->
-  {loading ? "Logging in..." : "Login"}
-</button>
+            type="submit"
+            disabled={loading}
+            className={`w-full rounded-xl py-3.5 font-semibold text-white shadow-lg transition ${
+              loading
+                ? "cursor-not-allowed bg-blue-400"
+                : "bg-gradient-to-r from-blue-500 to-indigo-600 shadow-blue-500/20 hover:scale-[1.01] hover:from-blue-600 hover:to-indigo-700 active:scale-[0.99]"
+            }`}
+          >
+            {loading ? "Logging in..." : "Sign In"}
+          </button>
 
         </form>
 
-        {/* Signup Link */}
-        <p className="text-center mt-6 text-gray-600">
+        {/* Signup */}
+        <p className="mt-7 text-center text-sm text-gray-400">
           Don't have an account?{" "}
+
           <Link
             to="/signup"
-            className="text-blue-500 font-semibold hover:underline"
+            className="font-semibold text-blue-400 transition hover:text-blue-300"
           >
-            Signup
+            Create account
           </Link>
         </p>
 
