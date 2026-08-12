@@ -32,32 +32,32 @@ const handleLogout = async () => {
   }
 };
   return (
-    <nav className="bg-white text-black shadow-md top-0 z-50">
+    <nav className=" sticky bg-slate-950/90 text-white border-b border-white/10 shadow-md top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
 
 
         {/* Logo */}
         <h1 className="text-2xl font-bold">
-          Job<span className="text-emerald-500">Portal</span>
+          Job<span className="text-blue-500">Portal</span>
         </h1>
 
         {/* Desktop Menu */}
 <div className="hidden md:flex items-center gap-8 font-medium">
   {user?.role === "student" ? (
     <>
-      <Link to="/" className="hover:text-red-500 transition">
+      <Link to="/" className="hover:text-blue-500 transition">
         Home
       </Link>
 
-      <Link to="/jobs" className="hover:text-red-500 transition">
+      <Link to="/jobs" className="hover:text-blue-500 transition">
         Jobs
       </Link>
 
-      <Link to="/browse" className="hover:text-red-500 transition">
+      <Link to="/browse" className="hover:text-blue-500 transition">
         Browse
       </Link>
 
-      <Link to="/applied-jobs" className="hover:text-red-500 transition">
+      <Link to="/applied-jobs" className="hover:text-blue-500 transition">
         Applied Jobs
       </Link>
     </>
@@ -65,42 +65,42 @@ const handleLogout = async () => {
     <>
       <Link
         to="/admin/dashboard"
-        className="hover:text-red-500 transition"
+        className="hover:text-blue-500 transition"
       >
         Dashboard
       </Link>
 
       <Link
         to="/admin/companies"
-        className="hover:text-red-500 transition"
+        className="hover:text-blue-500 transition"
       >
         Companies
       </Link>
 
       <Link
         to="/admin/jobs"
-        className="hover:text-red-500 transition"
+        className="hover:text-blue-500 transition"
       >
         Jobs
       </Link>
       <Link
   to="/admin/jobs/create"
-  className="hover:text-red-500 transition"
+  className="hover:text-blue-500 transition"
 >
   Create Job
 </Link>
     </>
   ) : (
     <>
-      <Link to="/" className="hover:text-red-500 transition">
+      <Link to="/" className="hover:text-blue-500 transition">
         Home
       </Link>
 
-      <Link to="/jobs" className="hover:text-red-500 transition">
+      <Link to="/jobs" className="hover:text-blue-500 transition">
         Jobs
       </Link>
 
-      <Link to="/browse" className="hover:text-red-500 transition">
+      <Link to="/browse" className="hover:text-blue-500 transition">
         Browse
       </Link>
     </>
@@ -117,7 +117,7 @@ const handleLogout = async () => {
       </span>
 
       <button onClick={handleLogout}
-      className="bg-red-500 text-white px-4 py-2 rounded-lg">
+      className="bg-blue-500 text-white px-4 py-2 rounded-lg">
         Logout
       </button>
     </>
@@ -125,14 +125,14 @@ const handleLogout = async () => {
     <>
       <Link
         to="/login"
-        className="border border-gray-200 text-black px-4 py-2 rounded-lg hover:bg-gray-100 transition"
+        className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-5 py-2.5 font-semibold text-white hover:from-blue-600 hover:to-indigo-700 transition"
       >
         Login
       </Link>
 
       <Link
         to="/signup"
-        className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition"
+        className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-5 py-2.5 font-semibold text-white hover:from-blue-600 hover:to-indigo-700 transition"
       >
         Signup
       </Link>
@@ -150,7 +150,7 @@ const handleLogout = async () => {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden px-4 pb-4 flex flex-col gap-4 bg-white shadow-md">
+        <div className="md:hidden flex flex-col gap-4 border-t border-white/10 bg-slate-950 px-4 pb-5 pt-4 shadow-xl">
 
          {user?.role === "recruiter" ? (
   <>
@@ -223,7 +223,7 @@ const handleLogout = async () => {
 
     <button
       onClick={handleLogout}
-      className="bg-red-500 text-white py-2 rounded-lg"
+      className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-red-400 transition hover:bg-red-500/20"
     >
       Logout
     </button>
@@ -241,7 +241,7 @@ const handleLogout = async () => {
     <Link
       to="/signup"
       onClick={() => setMenuOpen(false)}
-      className="bg-red-500 text-white py-2 rounded-lg text-center"
+      className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-5 py-2.5 font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:from-blue-600 hover:to-indigo-700"
     >
       Signup
     </Link>
