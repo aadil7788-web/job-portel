@@ -154,59 +154,6 @@ const submitHandler = async (e) => {
             </div>
           </div>
 
-          {/* Role */}
-          <div>
-            <label className="mb-2 block text-sm font-medium text-gray-300">
-              Register As
-            </label>
-
-            <div className="grid grid-cols-2 gap-3">
-
-              <label
-                className={`cursor-pointer rounded-xl border p-3 text-center transition ${
-                  input.role === "student"
-                    ? "border-blue-500 bg-blue-500/10 text-blue-400"
-                    : "border-white/10 bg-white/5 text-gray-400 hover:bg-white/10"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="role"
-                  value="student"
-                  checked={input.role === "student"}
-                  onChange={changeEventHandler}
-                  className="hidden"
-                />
-
-                <span className="font-medium">
-                  Student
-                </span>
-              </label>
-
-              <label
-                className={`cursor-pointer rounded-xl border p-3 text-center transition ${
-                  input.role === "recruiter"
-                    ? "border-blue-500 bg-blue-500/10 text-blue-400"
-                    : "border-white/10 bg-white/5 text-gray-400 hover:bg-white/10"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="role"
-                  value="recruiter"
-                  checked={input.role === "recruiter"}
-                  onChange={changeEventHandler}
-                  className="hidden"
-                />
-
-                <span className="font-medium">
-                  Recruiter
-                </span>
-              </label>
-
-            </div>
-          </div>
-
           {/* Signup Button */}
           <button
             type="submit"
