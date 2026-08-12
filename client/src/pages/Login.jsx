@@ -12,6 +12,7 @@ const Login = () => {
     password:""
   })
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
