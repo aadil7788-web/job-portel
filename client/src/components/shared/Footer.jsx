@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 const Footer = () => {
   return (
     <footer className="bg-gray-950 text-gray-300 border-t border-gray-800 mt-auto">
