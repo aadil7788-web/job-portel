@@ -32,7 +32,7 @@ const handleLogout = async () => {
   }
 };
   return (
-    <nav className=" sticky bg-slate-950/90 text-white border-b border-white/10 shadow-md top-0 z-50">
+    <nav className=" bg-slate-600 text-white border-b border-white/10 shadow-md top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
 
 
